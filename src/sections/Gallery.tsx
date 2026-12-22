@@ -1,3 +1,4 @@
+import SectionHeader from "../components/SectionHeader";
 import { motion } from "framer-motion";
 import { galleryImages } from "../data/gallery";
 import { useCustomItems, useOverrides } from "../data/customItems";
@@ -22,22 +23,22 @@ export default function Gallery() {
   const images = [...galleryImages, ...added];
 
   return (
-    <section id="gallery" className="bg-maroon-dark px-6 py-24">
+    <section id="gallery" className="bg-maroon-dark px-5 py-16 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-6xl">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="font-body text-xs uppercase tracking-[0.3em] text-gold">
-            Food Gallery
-          </p>
-          <h2 className="mt-3 font-display text-4xl font-semibold text-cream sm:text-5xl">
-            A Taste Worth Seeing
-          </h2>
-        </div>
+        <SectionHeader
+          index="03"
+          label="Food Gallery"
+          tagline="Straight from our kitchen"
+          title="A taste"
+          italic="worth seeing."
+          tone="dark"
+        />
 
         <motion.div
           variants={container}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: true, amount: "some" }}
           className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4"
         >
           {images.map((image) => (

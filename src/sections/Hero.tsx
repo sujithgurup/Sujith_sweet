@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, MapPin } from "lucide-react";
 import { businessConfig, whatsappOrderUrl } from "../data/businessConfig";
 import WhatsAppIcon from "../components/WhatsAppIcon";
+import heroImg from "../assets/images/onion-pakoda.webp";
 
 const container = {
   hidden: {},
@@ -19,7 +20,19 @@ export default function Hero() {
       id="home"
       className="relative flex min-h-[100svh] items-center overflow-hidden bg-gradient-to-b from-maroon-dark via-maroon to-maroon-dark"
     >
-      {/* decorative kolam-pattern texture instead of a photo background */}
+      {/* the shop's own photography, dimmed and faded into the page */}
+      <motion.img
+        aria-hidden="true"
+        src={heroImg}
+        alt=""
+        initial={{ opacity: 0, scale: 1.12 }}
+        animate={{ opacity: 0.32, scale: 1 }}
+        transition={{ duration: 2, ease: "easeOut" }}
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-page/80 via-page/55 to-page" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,#141414_100%)]" />
+      {/* decorative kolam-pattern texture */}
       <div
         aria-hidden="true"
         className="kolam-pattern absolute inset-0 opacity-[0.15]"
@@ -29,7 +42,7 @@ export default function Hero() {
         initial={{ opacity: 0, scale: 1.1 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.4, ease: "easeOut" }}
-        className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(201,138,79,0.18),transparent_60%)]"
+        className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(184,115,65,0.14),transparent_60%)]"
       />
 
       {/* subtle floating particles */}
@@ -51,21 +64,21 @@ export default function Hero() {
       >
         <motion.span
           variants={fadeUp}
-          className="mb-5 inline-flex items-center gap-2 rounded-full border border-gold/50 bg-maroon-dark/40 px-4 py-1.5 font-body text-xs font-medium uppercase tracking-[0.2em] text-gold"
+          className="mb-5 inline-flex items-center gap-2 border border-gold/40 bg-maroon-dark/40 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.25em] text-gold"
         >
           {businessConfig.legacyBadge}
         </motion.span>
 
         <motion.p
           variants={fadeUp}
-          className="mb-4 font-body text-xs uppercase tracking-[0.35em] text-gold"
+          className="mb-4 font-mono text-[11px] uppercase tracking-[0.25em] text-gold"
         >
           Chidambaram, Tamil Nadu
         </motion.p>
 
         <motion.h1
           variants={fadeUp}
-          className="text-shadow-soft font-display text-4xl font-bold uppercase leading-tight tracking-wide text-cream sm:text-6xl md:text-7xl lg:text-8xl"
+          className="text-copper-gradient font-hero text-4xl font-bold uppercase leading-[1.1] tracking-[0.04em] sm:text-6xl md:text-7xl"
         >
           Radha Sweet Stall
         </motion.h1>
@@ -104,14 +117,14 @@ export default function Hero() {
             href={whatsappOrderUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-7 py-3 font-body text-sm font-semibold text-white shadow-lg transition-transform hover:-translate-y-0.5 hover:bg-[#20bd5a]"
+            className="inline-flex items-center gap-2 whitespace-nowrap bg-[#25D366] px-7 py-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#20bd5a]"
           >
             <WhatsAppIcon size={18} />
             Order on WhatsApp
           </a>
           <a
             href="#specials"
-            className="group inline-flex items-center gap-2 rounded-full bg-saffron px-7 py-3 font-body text-sm font-semibold text-maroon-dark transition-transform hover:-translate-y-0.5 hover:bg-saffron-light"
+            className="group inline-flex items-center gap-2 whitespace-nowrap border border-saffron px-7 py-3.5 font-mono text-[11px] uppercase tracking-[0.2em] text-saffron transition-colors hover:bg-saffron hover:text-maroon-dark"
           >
             Explore Our Specials
             <ArrowRight
@@ -123,7 +136,7 @@ export default function Hero() {
             href={businessConfig.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-cream/40 px-7 py-3 font-body text-sm font-semibold text-cream transition-colors hover:border-gold hover:text-gold"
+            className="inline-flex items-center gap-2 whitespace-nowrap border border-cream/30 px-7 py-3.5 font-mono text-[11px] uppercase tracking-[0.2em] text-cream transition-colors hover:border-gold hover:text-gold"
           >
             <MapPin size={16} />
             Get Directions

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, Search, X } from "lucide-react";
+import { ArrowUpRight, Menu, Search, X } from "lucide-react";
 import HeaderSearch from "./HeaderSearch";
 
 const links = [
@@ -77,32 +77,29 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        scrolled || open
           ? "bg-maroon-dark/95 shadow-lg backdrop-blur-sm"
-          : "bg-maroon-dark/40 backdrop-blur-[2px]"
+          : "bg-maroon-dark/40 xl:bg-transparent"
       }`}
     >
       <nav
-        className={`mx-auto flex max-w-6xl items-center justify-between px-5 transition-all duration-300 ${
-          scrolled ? "py-2" : "py-4"
-        }`}
+        className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 xl:grid xl:grid-cols-[1fr_auto_1fr] xl:py-4"
         aria-label="Primary"
       >
         <a
           href="#home"
           onClick={() => handleNavClick("#home")}
-          className="font-display leading-none text-cream"
+          className="font-display leading-none text-cream xl:justify-self-start"
         >
-          <span className="block text-lg font-semibold tracking-wide sm:text-xl">
-            RADHA
-          </span>
-          <span className="block text-[10px] tracking-[0.3em] text-gold sm:text-xs">
+          <span className="block text-lg font-medium tracking-wide sm:text-xl">RADHA</span>
+          <span className="block font-mono text-[9px] tracking-[0.3em] text-gold sm:text-[10px]">
             SWEETS &amp; BAKERY
           </span>
         </a>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        {/* Desktop: floating pill */}
+        <ul className="hidden items-center gap-0.5 rounded-full border border-cream/15 bg-maroon-dark/80 p-1.5 shadow-lg backdrop-blur-md xl:flex">
           {links.map((link) => {
             const isActive = activeHref === link.href;
             return (
@@ -111,8 +108,8 @@ export default function Navbar() {
                   href={link.href}
                   onClick={() => handleNavClick(link.href)}
                   aria-current={isActive ? "true" : undefined}
-                  className={`relative z-10 block px-3 py-2 font-body text-sm transition-colors ${
-                    isActive ? "text-gold" : "text-cream/90 hover:text-gold"
+                  className={`relative z-10 block px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors ${
+                    isActive ? "text-cream" : "text-cream/55 hover:text-cream"
                   }`}
                 >
                   {link.label}
@@ -121,7 +118,7 @@ export default function Navbar() {
                   <motion.span
                     layoutId="navbar-active-pill"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute inset-x-1.5 bottom-0.5 h-[2px] rounded-full bg-gold"
+                    className="absolute inset-0 rounded-full bg-cream/10"
                   />
                 )}
               </li>
@@ -129,34 +126,35 @@ export default function Navbar() {
           })}
         </ul>
 
-        <div className="flex items-center gap-3">
-        <button
-          type="button"
-          aria-label={searchOpen ? "Close search" : "Search menu"}
-          aria-expanded={searchOpen}
-          onClick={() => { setSearchOpen((v) => !v); setOpen(false); }}
-          className="rounded-full p-2 text-cream transition-colors hover:text-gold"
-        >
-          {searchOpen ? <X size={20} /> : <Search size={20} />}
-        </button>
+        <div className="flex items-center gap-2 xl:justify-self-end">
+          <button
+            type="button"
+            aria-label={searchOpen ? "Close search" : "Search menu"}
+            aria-expanded={searchOpen}
+            onClick={() => { setSearchOpen((v) => !v); setOpen(false); }}
+            className="rounded-full p-2.5 text-cream transition-colors hover:text-gold"
+          >
+            {searchOpen ? <X size={20} /> : <Search size={20} />}
+          </button>
 
-        <a
-          href="#location"
-          onClick={() => handleNavClick("#location")}
-          className="hidden rounded-full border border-saffron px-5 py-2 font-body text-sm font-medium text-saffron transition-colors hover:bg-saffron hover:text-maroon-dark md:inline-block"
-        >
-          Visit Us
-        </a>
+          <a
+            href="#location"
+            onClick={() => handleNavClick("#location")}
+            className="hidden items-center gap-2 border border-saffron px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-saffron transition-colors hover:bg-saffron hover:text-maroon-dark xl:inline-flex"
+          >
+            Visit Us
+            <ArrowUpRight size={13} />
+          </a>
 
-        <button
-          type="button"
-          className="text-cream md:hidden"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          onClick={() => { setOpen((v) => !v); setSearchOpen(false); }}
-        >
-          {open ? <X size={26} /> : <Menu size={26} />}
-        </button>
+          <button
+            type="button"
+            className="-mr-1 p-2.5 text-cream xl:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => { setOpen((v) => !v); setSearchOpen(false); }}
+          >
+            {open ? <X size={26} /> : <Menu size={26} />}
+          </button>
         </div>
       </nav>
 
@@ -169,7 +167,7 @@ export default function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="overflow-hidden bg-maroon-dark md:hidden"
+            className="overflow-hidden bg-maroon-dark xl:hidden"
           >
             <ul className="flex flex-col gap-1 px-5 pb-5 pt-2">
               {links.map((link) => {
@@ -180,10 +178,10 @@ export default function Navbar() {
                       href={link.href}
                       onClick={() => handleNavClick(link.href)}
                       aria-current={isActive ? "true" : undefined}
-                      className={`block rounded-md py-2 pl-3 font-body transition-colors ${
+                      className={`block py-2.5 pl-3 font-mono text-xs uppercase tracking-[0.2em] transition-colors ${
                         isActive
-                          ? "border-l-2 border-gold bg-gold/10 text-gold"
-                          : "border-l-2 border-transparent text-cream/90 hover:text-gold"
+                          ? "border-l-2 border-gold bg-cream/5 text-cream"
+                          : "border-l-2 border-transparent text-cream/60 hover:text-cream"
                       }`}
                     >
                       {link.label}
@@ -191,13 +189,14 @@ export default function Navbar() {
                   </li>
                 );
               })}
-              <li className="pt-2">
+              <li className="pt-3">
                 <a
                   href="#location"
                   onClick={() => handleNavClick("#location")}
-                  className="block rounded-full border border-saffron px-5 py-2 text-center font-body text-sm font-medium text-saffron"
+                  className="flex items-center justify-center gap-2 border border-saffron px-5 py-3 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-saffron"
                 >
                   Visit Us
+                  <ArrowUpRight size={13} />
                 </a>
               </li>
             </ul>

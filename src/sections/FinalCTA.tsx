@@ -4,7 +4,7 @@ import { businessConfig } from "../data/businessConfig";
 
 export default function FinalCTA() {
   return (
-    <section className="bg-maroon px-6 py-24 text-center text-cream">
+    <section className="bg-maroon px-5 py-16 sm:px-6 sm:py-24 text-center text-cream">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -24,7 +24,7 @@ export default function FinalCTA() {
             href={businessConfig.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-saffron px-7 py-3 font-body text-sm font-semibold text-maroon-dark transition-transform hover:-translate-y-0.5 hover:bg-saffron-light"
+            className="inline-flex items-center gap-2 btn-copper rounded-full px-7 py-3 font-body text-sm font-semibold text-maroon-dark"
           >
             <MapPin size={16} />
             Get Directions

@@ -3,7 +3,7 @@ import { businessConfig } from "../data/businessConfig";
 
 export default function Legacy() {
   return (
-    <section id="legacy" className="bg-beige px-6 py-24">
+    <section id="legacy" className="bg-surface px-5 py-16 sm:px-6 sm:py-24">
       <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[1.3fr,1fr]">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -11,13 +11,13 @@ export default function Legacy() {
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
         >
-          <p className="font-body text-xs uppercase tracking-[0.3em] text-maroon">
+          <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-gold">
             Our Story
           </p>
-          <h2 className="mt-3 font-display text-4xl font-semibold text-brew sm:text-5xl">
+          <h2 className="mt-3 font-display text-4xl font-semibold text-cream sm:text-5xl">
             A Legacy of Taste
           </h2>
-          <p className="mt-6 max-w-xl font-body leading-relaxed text-brew/80">
+          <p className="mt-6 max-w-xl font-body leading-relaxed text-cream/80">
             With over 50 years of tradition, Radha Sweets &amp; Bakery has
             been serving generations of customers with authentic sweets,
             savouries and bakery favourites. Our journey has been built on

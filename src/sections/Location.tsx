@@ -6,19 +6,19 @@ import KolamDivider from "../components/KolamDivider";
 
 export default function Location() {
   return (
-    <section id="location" className="bg-cream px-6 py-24">
+    <section id="location" className="bg-page px-5 py-16 sm:px-6 sm:py-24">
       <span id="contact" className="sr-only" aria-hidden="true" />
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 0.6 }}
-        className="relative mx-auto max-w-2xl overflow-hidden rounded-2xl bg-maroon-dark p-8 text-center text-cream shadow-xl sm:p-12"
+        className="relative mx-auto max-w-2xl overflow-hidden rounded-2xl bg-card p-8 text-center text-cream shadow-xl sm:p-12"
       >
         <div className="kolam-pattern pointer-events-none absolute inset-0 opacity-10" />
 
         <div className="relative">
-          <p className="font-body text-xs uppercase tracking-[0.3em] text-gold">
+          <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-gold">
             Visit The Shop
           </p>
           <h2 className="mt-3 font-display text-3xl font-semibold sm:text-4xl">

@@ -5,6 +5,7 @@ import ScrollProgress from "./components/ScrollProgress";
 import StickyMobileCTA from "./components/StickyMobileCTA";
 import FloatingActions from "./components/FloatingActions";
 import Footer from "./components/Footer";
+import Marquee from "./components/Marquee";
 import KolamDivider from "./components/KolamDivider";
 
 import Hero from "./sections/Hero";
@@ -28,12 +29,13 @@ export default function App() {
   if (hash.startsWith("#/admin")) return <AdminPage />;
 
   return (
-    <div className="min-h-screen bg-cream">
+    <div className="min-h-screen bg-page">
       <ScrollProgress />
       <Navbar />
 
       <main>
         <Hero />
+        <Marquee />
         <Legacy />
         <Specials />
         <OrderOnline />

@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { products } from "../data/products";
 import { useCustomItems, useOverrides } from "../data/customItems";
+import SectionHeader from "../components/SectionHeader";
 import SteamEffect from "../components/SteamEffect";
 
 const container = {
@@ -27,22 +28,21 @@ export default function Specials() {
   }));
   const allProducts = [...products, ...custom];
   return (
-    <section id="specials" className="bg-cream px-6 py-24">
+    <section id="specials" className="bg-page px-5 py-16 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-6xl">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="font-body text-xs uppercase tracking-[0.3em] text-maroon">
-            Signature Specials
-          </p>
-          <h2 className="mt-3 font-display text-4xl font-semibold text-brew sm:text-5xl">
-            Chidambaram Favourites
-          </h2>
-        </div>
+        <SectionHeader
+          index="01"
+          label="Signature Specials"
+          tagline="Made fresh, every day"
+          title="Chidambaram"
+          italic="favourites."
+        />
 
         <motion.div
           variants={container}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: "some" }}
           className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3"
         >
           {allProducts.map((product) => (
@@ -51,9 +51,9 @@ export default function Specials() {
               variants={cardVariant}
               whileHover={{ y: -6 }}
               transition={{ type: "tween", duration: 0.25, ease: "easeOut" }}
-              className="group relative overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-black/5 transition-shadow hover:shadow-xl"
+              className="group relative overflow-hidden rounded-2xl bg-card ring-1 ring-cream/10 card-premium"
             >
-              <div className="relative h-56 overflow-hidden">
+              <div className="relative h-44 overflow-hidden sm:h-56">
                 {product.image ? (
                   <img
                     src={product.image}
@@ -64,6 +64,7 @@ export default function Specials() {
                 ) : (
                   <div className="h-full w-full bg-gradient-to-br from-maroon-dark to-maroon" />
                 )}
+                <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-card to-transparent" />
                 {product.id === "masala-milk" && <SteamEffect />}
                 {product.badge && (
                   <span className="absolute left-4 top-4 rounded-full bg-gold px-3 py-1 font-body text-[11px] font-semibold uppercase tracking-wide text-maroon-dark shadow">
@@ -72,10 +73,10 @@ export default function Specials() {
                 )}
               </div>
               <div className="p-6">
-                <h3 className="font-display text-2xl font-semibold text-brew">
+                <h3 className="font-display text-2xl font-semibold text-cream">
                   {product.name}
                 </h3>
-                <p className="mt-2 font-body text-sm leading-relaxed text-brew/70">
+                <p className="mt-2 font-body text-sm leading-relaxed text-cream/70">
                   {product.description}
                 </p>
               </div>

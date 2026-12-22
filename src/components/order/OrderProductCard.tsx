@@ -23,9 +23,9 @@ export default function OrderProductCard({ item, onAdd }: OrderProductCardProps)
     <motion.div
       whileHover={{ y: -4 }}
       transition={{ type: "tween", duration: 0.2, ease: "easeOut" }}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-black/5"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-cream/10 card-premium"
     >
-      <div className="relative h-32 w-full shrink-0 overflow-hidden bg-beige sm:h-36">
+      <div className="relative h-32 w-full shrink-0 overflow-hidden bg-surface sm:h-36">
         {item.image ? (
           <img
             src={item.image}
@@ -44,10 +44,10 @@ export default function OrderProductCard({ item, onAdd }: OrderProductCardProps)
       </div>
 
       <div className="flex flex-1 flex-col p-3.5">
-        <h4 className="font-display text-lg font-semibold leading-tight text-brew">
+        <h4 className="font-display text-lg font-semibold leading-tight text-cream">
           {item.name}
         </h4>
-        <p className="mt-1 line-clamp-2 min-h-[2.25rem] flex-1 font-body text-xs leading-relaxed text-brew/65">
+        <p className="mt-1 line-clamp-2 min-h-[2.25rem] flex-1 font-body text-xs leading-relaxed text-cream/65">
           {item.description}
         </p>
 
@@ -61,17 +61,17 @@ export default function OrderProductCard({ item, onAdd }: OrderProductCardProps)
                     type="button"
                     aria-pressed={qty === w}
                     onClick={() => setQty(w)}
-                    className={`rounded-full border px-0.5 py-1.5 font-body text-[11px] font-semibold transition-colors ${
+                    className={`rounded-full border px-0.5 py-2.5 font-body text-xs sm:py-1.5 sm:text-[11px] font-semibold transition-colors ${
                       qty === w
-                        ? "border-maroon bg-maroon text-cream"
-                        : "border-maroon/25 bg-white text-maroon hover:bg-maroon/10"
+                        ? "border-saffron bg-saffron text-maroon-dark"
+                        : "border-cream/20 bg-card text-cream hover:bg-cream/10"
                     }`}
                   >
                     {w === 1 ? "1 kg" : `${w * 1000}g`}
                   </button>
                 ))}
               </div>
-              <p className="mt-1.5 text-center font-body text-xs font-semibold text-brew">
+              <p className="mt-1.5 text-center font-body text-xs font-semibold text-cream">
                 {formatWeight(qty)} = ₹{priceForWeight(item.price, qty)}
               </p>
             </div>
@@ -89,7 +89,7 @@ export default function OrderProductCard({ item, onAdd }: OrderProductCardProps)
                 ? "cursor-not-allowed bg-gray-300 text-gray-600"
                 : justAdded
                 ? "bg-green-600 text-white"
-                : "bg-saffron text-maroon-dark hover:bg-saffron-dark"
+                : "btn-copper text-maroon-dark"
             }`}
           >
             <ShoppingCart size={15} />
