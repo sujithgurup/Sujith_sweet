@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { galleryImages } from "../data/gallery";
+import { useCustomItems, useOverrides } from "../data/customItems";
 
 const container = {
   hidden: {},
@@ -12,6 +13,14 @@ const item = {
 };
 
 export default function Gallery() {
+  // Snacks added from the admin page that have a photo (and aren't hidden)
+  // join the gallery automatically.
+  const overrides = useOverrides();
+  const added = useCustomItems()
+    .filter((i) => i.image && !overrides[i.id]?.hidden)
+    .map((i) => ({ id: i.id, src: i.image as string, alt: i.name }));
+  const images = [...galleryImages, ...added];
+
   return (
     <section id="gallery" className="bg-maroon-dark px-6 py-24">
       <div className="mx-auto max-w-6xl">
@@ -31,7 +40,7 @@ export default function Gallery() {
           viewport={{ once: true, amount: 0.15 }}
           className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4"
         >
-          {galleryImages.map((image) => (
+          {images.map((image) => (
             <motion.div
               variants={item}
               key={image.id}

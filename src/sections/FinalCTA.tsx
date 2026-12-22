@@ -24,7 +24,7 @@ export default function FinalCTA() {
             href={businessConfig.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3 font-body text-sm font-semibold text-maroon-dark transition-transform hover:-translate-y-0.5 hover:bg-gold-light"
+            className="inline-flex items-center gap-2 rounded-full bg-saffron px-7 py-3 font-body text-sm font-semibold text-maroon-dark transition-transform hover:-translate-y-0.5 hover:bg-saffron-light"
           >
             <MapPin size={16} />
             Get Directions

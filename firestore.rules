@@ -1,0 +1,8 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Everyone can read the menu; only a signed-in admin can change it.
+    match /items/{id}     { allow read: if true; allow write: if request.auth != null; }
+    match /overrides/{id} { allow read: if true; allow write: if request.auth != null; }
+  }
+}

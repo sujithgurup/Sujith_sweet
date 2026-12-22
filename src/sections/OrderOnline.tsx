@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ShieldCheck, ShoppingBag } from "lucide-react";
-import { orderMenu, type OrderItem } from "../data/orderMenu";
+import type { OrderItem } from "../data/orderMenu";
+import { mergeMenu, useCustomItems, useOverrides } from "../data/customItems";
 import OrderProductCard from "../components/order/OrderProductCard";
 import CustomItemForm, { type CustomItemInput } from "../components/order/CustomItemForm";
 import CartPanel from "../components/order/CartPanel";
@@ -36,6 +37,7 @@ function innerCols(count: number): string {
 }
 
 export default function OrderOnline() {
+  const menu = mergeMenu(useCustomItems(), useOverrides());
   const [cart, setCart] = useState<CartLine[]>([]);
   const cartRef = useRef<HTMLDivElement>(null);
 
@@ -109,7 +111,7 @@ export default function OrderOnline() {
 
       <div className="mx-auto mt-8 max-w-6xl">
         <div className="grid grid-flow-row-dense grid-cols-1 gap-x-5 gap-y-8 md:grid-cols-3 lg:grid-cols-4">
-          {orderMenu.map((category) => (
+          {menu.map((category) => (
             <div
               key={category.id}
               className={`min-w-0 ${blockSpan(category.items.length)}`}
@@ -125,7 +127,7 @@ export default function OrderOnline() {
                 className={`grid gap-4 ${innerCols(category.items.length)}`}
               >
                 {category.items.map((item) => (
-                  <motion.div key={item.id} variants={cardVariant} className="h-full">
+                  <motion.div key={item.id} id={item.id} variants={cardVariant} className="h-full scroll-mt-28">
                     <OrderProductCard item={item} onAdd={addToCart} />
                   </motion.div>
                 ))}
@@ -153,10 +155,10 @@ export default function OrderOnline() {
         <button
           type="button"
           onClick={() => cartRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
-          className="fixed bottom-24 left-1/2 z-30 -translate-x-1/2 rounded-full bg-maroon-dark px-5 py-2.5 font-body text-xs font-semibold text-cream shadow-lg md:bottom-8"
+          className="fixed bottom-24 left-1/2 z-30 -translate-x-1/2 rounded-full bg-saffron px-5 py-2.5 font-body text-xs font-semibold text-maroon-dark shadow-lg hover:bg-saffron-dark md:bottom-8"
         >
           <span className="inline-flex items-center gap-2">
-            <ShoppingBag size={14} className="text-gold" />
+            <ShoppingBag size={14} />
             View Cart ({itemCount})
           </span>
         </button>
