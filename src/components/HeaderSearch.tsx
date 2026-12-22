@@ -65,7 +65,7 @@ export default function HeaderSearch({ open, onClose }: Props) {
         >
           <div className="mx-auto max-w-2xl px-5 pb-4 pt-2">
             <div className="relative">
-              <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-brew/50" />
+              <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-cream/50" />
               <input
                 ref={inputRef}
                 type="search"
@@ -73,22 +73,22 @@ export default function HeaderSearch({ open, onClose }: Props) {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search sweets, snacks, drinks…"
                 aria-label="Search the menu"
-                className="w-full rounded-full bg-cream py-2.5 pl-10 pr-10 font-body text-sm text-brew placeholder:text-brew/50 focus:outline-none focus:ring-2 focus:ring-gold"
+                className="w-full rounded-full bg-card py-3 [&::-webkit-search-cancel-button]:hidden pl-10 pr-10 font-body text-sm text-cream placeholder:text-cream/50 focus:outline-none focus:ring-2 focus:ring-gold"
               />
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-brew/60 hover:text-brew"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-cream/60 hover:text-cream"
               >
                 <X size={16} />
               </button>
             </div>
 
             {query.trim() && (
-              <ul className="mt-2 max-h-80 overflow-y-auto rounded-2xl bg-cream p-1.5 shadow-lg">
+              <ul className="mt-2 max-h-80 overflow-y-auto rounded-2xl bg-card p-1.5 shadow-lg">
                 {results.length === 0 && (
-                  <li className="px-3 py-3 font-body text-sm text-brew/60">
+                  <li className="px-3 py-3 font-body text-sm text-cream/60">
                     No items found for “{query.trim()}”.
                   </li>
                 )}
@@ -102,15 +102,15 @@ export default function HeaderSearch({ open, onClose }: Props) {
                       {item.image ? (
                         <img src={item.image} alt="" className="h-10 w-10 shrink-0 rounded-lg object-cover" />
                       ) : (
-                        <div className="h-10 w-10 shrink-0 rounded-lg bg-beige" />
+                        <div className="h-10 w-10 shrink-0 rounded-lg bg-surface" />
                       )}
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate font-body text-sm font-semibold text-brew">{item.name}</span>
-                        <span className="block font-body text-xs text-brew/60">{cat.label}</span>
+                        <span className="block truncate font-body text-sm font-semibold text-cream">{item.name}</span>
+                        <span className="block font-body text-xs text-cream/60">{cat.label}</span>
                       </span>
-                      <span className="shrink-0 text-right font-body text-xs font-semibold text-maroon">
+                      <span className="shrink-0 text-right font-body text-xs font-semibold text-gold">
                         ₹{item.price}/{unitLabel[item.unit]}
-                        {item.soldOut && <span className="block text-[10px] text-red-600">Sold out</span>}
+                        {item.soldOut && <span className="block text-[10px] text-red-400">Sold out</span>}
                       </span>
                     </button>
                   </li>

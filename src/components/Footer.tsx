@@ -19,7 +19,7 @@ const quickLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-maroon-dark pb-28 pt-16 text-cream md:pb-16">
+    <footer className="border-t border-cream/15 bg-maroon-dark pb-28 pt-16 text-cream md:pb-16">
       <KolamDivider className="mb-12 opacity-40" />
 
       <div className="mx-auto grid max-w-6xl gap-10 px-6 sm:grid-cols-2 md:grid-cols-4">
@@ -72,12 +72,12 @@ export default function Footer() {
           <h4 className="font-body text-sm font-semibold uppercase tracking-wide text-gold">
             Quick Links
           </h4>
-          <ul className="mt-4 space-y-2">
+          <ul className="mt-3 space-y-0.5">
             {quickLinks.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="font-body text-sm text-cream/80 hover:text-gold"
+                  className="block py-2 font-body text-sm text-cream/80 hover:text-gold"
                 >
                   {link.label}
                 </a>

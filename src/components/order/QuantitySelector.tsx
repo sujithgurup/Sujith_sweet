@@ -20,24 +20,24 @@ export default function QuantitySelector({ unit, value, onChange }: QuantitySele
   const increase = () => onChange(Number((value + step).toFixed(2)));
 
   return (
-    <div className="inline-flex items-center gap-3 rounded-full border border-maroon/20 bg-white px-2 py-1">
+    <div className="inline-flex items-center gap-3 rounded-full border border-cream/20 bg-card px-2 py-1">
       <button
         type="button"
         onClick={decrease}
         disabled={value <= min}
         aria-label={`Decrease quantity`}
-        className="flex h-8 w-8 items-center justify-center rounded-full text-maroon transition-colors hover:bg-maroon/10 disabled:opacity-30 disabled:hover:bg-transparent"
+        className="flex h-10 w-10 items-center justify-center rounded-full text-gold transition-colors hover:bg-cream/10 disabled:opacity-30 disabled:hover:bg-transparent"
       >
         <Minus size={15} />
       </button>
-      <span className="min-w-[4rem] text-center font-body text-sm font-semibold text-brew">
+      <span className="min-w-[4rem] text-center font-body text-sm font-semibold text-cream">
         {unit === "kg" ? formatWeight(value) : `${formatQty(value)} ${unitLabel[unit]}`}
       </span>
       <button
         type="button"
         onClick={increase}
         aria-label="Increase quantity"
-        className="flex h-8 w-8 items-center justify-center rounded-full text-maroon transition-colors hover:bg-maroon/10"
+        className="flex h-10 w-10 items-center justify-center rounded-full text-gold transition-colors hover:bg-cream/10"
       >
         <Plus size={15} />
       </button>

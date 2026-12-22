@@ -65,7 +65,7 @@ export default function CartPanel({ cart, onUpdateQuantity, onRemove, onOrderPla
   };
 
   return (
-    <div className="rounded-2xl bg-maroon-dark p-6 text-cream shadow-xl sm:p-7">
+    <div className="rounded-2xl bg-card p-6 text-cream shadow-xl sm:p-7">
       <div className="flex items-center gap-2">
         <ShoppingBag size={20} className="text-gold" />
         <h3 className="font-display text-2xl font-semibold">Your Order</h3>
@@ -151,7 +151,7 @@ export default function CartPanel({ cart, onUpdateQuantity, onRemove, onOrderPla
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your name"
-            className="w-full rounded-lg border border-cream/20 bg-maroon/40 px-3 py-2.5 font-body text-sm text-cream placeholder:text-cream/40 focus:border-gold focus:outline-none"
+            className="w-full rounded-lg border border-cream/20 bg-cream/5 px-3 py-2.5 font-body text-sm text-cream placeholder:text-cream/40 focus:border-gold focus:outline-none"
           />
           {errors.name && <p className="mt-1 font-body text-xs text-red-300">{errors.name}</p>}
         </div>
@@ -162,7 +162,7 @@ export default function CartPanel({ cart, onUpdateQuantity, onRemove, onOrderPla
             value={mobile}
             onChange={(e) => setMobile(e.target.value)}
             placeholder="Mobile number"
-            className="w-full rounded-lg border border-cream/20 bg-maroon/40 px-3 py-2.5 font-body text-sm text-cream placeholder:text-cream/40 focus:border-gold focus:outline-none"
+            className="w-full rounded-lg border border-cream/20 bg-cream/5 px-3 py-2.5 font-body text-sm text-cream placeholder:text-cream/40 focus:border-gold focus:outline-none"
           />
           {errors.mobile && <p className="mt-1 font-body text-xs text-red-300">{errors.mobile}</p>}
         </div>
@@ -189,7 +189,7 @@ export default function CartPanel({ cart, onUpdateQuantity, onRemove, onOrderPla
               onChange={(e) => setAddress(e.target.value)}
               rows={2}
               placeholder="Delivery address"
-              className="w-full resize-none rounded-lg border border-cream/20 bg-maroon/40 px-3 py-2.5 font-body text-sm text-cream placeholder:text-cream/40 focus:border-gold focus:outline-none"
+              className="w-full resize-none rounded-lg border border-cream/20 bg-cream/5 px-3 py-2.5 font-body text-sm text-cream placeholder:text-cream/40 focus:border-gold focus:outline-none"
             />
             {errors.address && (
               <p className="mt-1 font-body text-xs text-red-300">{errors.address}</p>
@@ -203,7 +203,7 @@ export default function CartPanel({ cart, onUpdateQuantity, onRemove, onOrderPla
             onChange={(e) => setInstructions(e.target.value)}
             rows={2}
             placeholder="Additional instructions (optional)"
-            className="w-full resize-none rounded-lg border border-cream/20 bg-maroon/40 px-3 py-2.5 font-body text-sm text-cream placeholder:text-cream/40 focus:border-gold focus:outline-none"
+            className="w-full resize-none rounded-lg border border-cream/20 bg-cream/5 px-3 py-2.5 font-body text-sm text-cream placeholder:text-cream/40 focus:border-gold focus:outline-none"
           />
         </div>
 

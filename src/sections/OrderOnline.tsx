@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ShieldCheck, ShoppingBag } from "lucide-react";
+import SectionHeader from "../components/SectionHeader";
 import type { OrderItem } from "../data/orderMenu";
 import { mergeMenu, useCustomItems, useOverrides } from "../data/customItems";
 import OrderProductCard from "../components/order/OrderProductCard";
@@ -86,24 +87,25 @@ export default function OrderOnline() {
   const itemCount = cart.length;
 
   return (
-    <section id="order" className="bg-beige px-5 py-14 sm:px-6 sm:py-16">
-      <div className="mx-auto max-w-2xl text-center">
-        <p className="font-body text-xs uppercase tracking-[0.3em] text-maroon">
-          Order Online
-        </p>
-        <h2 className="mt-2 font-display text-4xl font-semibold text-brew sm:text-5xl">
-          Build Your Order
-        </h2>
-        <p className="mt-3 font-body text-sm text-brew/70">
+    <section id="order" className="bg-surface px-5 py-14 sm:px-6 sm:py-16">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeader
+          index="02"
+          label="Order Online"
+          tagline="Straight to WhatsApp"
+          title="Build your"
+          italic="order."
+        />
+        <p className="mt-5 max-w-xl font-body text-sm text-cream/70">
           Pick your favourites, choose a quantity, and send your order straight to us on
           WhatsApp.
         </p>
 
-        <div className="mx-auto mt-5 inline-flex items-center gap-2 rounded-full border border-maroon/20 bg-white px-5 py-2 font-body text-xs font-semibold uppercase tracking-wide text-maroon">
+        <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-cream/20 bg-card px-5 py-2 font-body text-xs font-semibold uppercase tracking-wide text-gold">
           <ShieldCheck size={16} />
           Pure · Fresh · Tasty · Hygienic
         </div>
-        <p className="mx-auto mt-2 max-w-md font-body text-xs text-brew/60">
+        <p className="mt-2 max-w-md font-body text-xs text-cream/60">
           Every item is prepared fresh with quality ingredients, following hygienic
           preparation practices you can trust.
         </p>
@@ -116,14 +118,14 @@ export default function OrderOnline() {
               key={category.id}
               className={`min-w-0 ${blockSpan(category.items.length)}`}
             >
-              <h3 className="mb-3 border-b border-maroon/15 pb-1.5 font-display text-2xl font-semibold text-brew">
+              <h3 className="mb-3 border-b border-cream/15 pb-1.5 font-display text-2xl font-semibold text-cream">
                 {category.label}
               </h3>
               <motion.div
                 variants={container}
                 initial="hidden"
                 whileInView="show"
-                viewport={{ once: true, amount: 0.1 }}
+                viewport={{ once: true, amount: "some" }}
                 className={`grid gap-4 ${innerCols(category.items.length)}`}
               >
                 {category.items.map((item) => (
@@ -155,7 +157,7 @@ export default function OrderOnline() {
         <button
           type="button"
           onClick={() => cartRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
-          className="fixed bottom-24 left-1/2 z-30 -translate-x-1/2 rounded-full bg-saffron px-5 py-2.5 font-body text-xs font-semibold text-maroon-dark shadow-lg hover:bg-saffron-dark md:bottom-8"
+          className="fixed bottom-24 left-1/2 z-30 -translate-x-1/2 btn-copper rounded-full px-5 py-2.5 font-body text-xs font-semibold text-maroon-dark md:bottom-8"
         >
           <span className="inline-flex items-center gap-2">
             <ShoppingBag size={14} />

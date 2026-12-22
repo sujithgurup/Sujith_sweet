@@ -3,33 +3,50 @@ export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
-      // Palette taken from kvartobrenovac.rs: espresso browns, warm creams,
-      // copper tan + burnt orange. (Token names kept so components don't change.)
+      // Exact colors from the Nio (Seafood Tasting Menu) template:
+      //   background #141414 · alt surface #161718 · card #2A2A2A
+      //   text #E6E1D8 · muted #A29D95 · copper #B87341 / #CF9264
+      //   borders: #E6E1D8 at 15% opacity (border-cream/15)
       colors: {
+        page: "#141414",
+        surface: "#161718",
+        card: "#2A2A2A",
+        cream: "#E6E1D8", // main text (and light overlays)
+        muted: "#A29D95",
         maroon: {
-          DEFAULT: "#2A190F",
-          dark: "#0D0907",
-          light: "#4A2D1C",
+          // legacy token names, now neutral dark surfaces
+          DEFAULT: "#161718",
+          dark: "#141414",
+          light: "#2A2A2A",
         },
-        brew: "#2A190F",
-        cream: "#F6EFE5",
         gold: {
-          DEFAULT: "#C98A4F",
-          light: "#FBE3C8",
-          dark: "#A86C36",
+          // copper text / labels / highlights
+          DEFAULT: "#CF9264",
+          light: "#E6E1D8",
+          dark: "#B87341",
         },
         saffron: {
-          DEFAULT: "#E0692F",
-          light: "#EB7F4A",
-          dark: "#C85A24",
+          // copper buttons
+          DEFAULT: "#B87341",
+          light: "#CF9264",
+          dark: "#CF9264",
         },
-        beige: "#EADCC7",
       },
       fontFamily: {
+        hero: ["'Playfair Display'", "Georgia", "serif"],
         display: ["'Cormorant Garamond'", "serif"],
-        body: ["Poppins", "sans-serif"],
+        body: ["Manrope", "sans-serif"],
+        mono: ["'JetBrains Mono'", "ui-monospace", "monospace"],
+      },
+      boxShadow: {
+        premium: "0 24px 60px -24px rgba(0,0,0,0.85), 0 0 0 1px rgba(230,225,216,0.08)",
+        copper: "0 10px 30px -10px rgba(184,115,65,0.55)",
       },
       keyframes: {
+        marquee: {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
         floatUp: {
           "0%": { transform: "translateY(0) scale(1)", opacity: "0.6" },
           "100%": { transform: "translateY(-140px) scale(1.4)", opacity: "0" },
@@ -57,6 +74,7 @@ export default {
         },
       },
       animation: {
+        marquee: "marquee 40s linear infinite",
         floatUp: "floatUp 6s ease-in infinite",
         steam: "steam 4s ease-in-out infinite",
         shimmer: "shimmer 3s linear infinite",
