@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import AdminPage from "./admin/AdminPage";
 import Navbar from "./components/Navbar";
 import ScrollProgress from "./components/ScrollProgress";
 import StickyMobileCTA from "./components/StickyMobileCTA";
@@ -17,6 +19,14 @@ import Location from "./sections/Location";
 import FinalCTA from "./sections/FinalCTA";
 
 export default function App() {
+  const [hash, setHash] = useState(window.location.hash);
+  useEffect(() => {
+    const on = () => setHash(window.location.hash);
+    window.addEventListener("hashchange", on);
+    return () => window.removeEventListener("hashchange", on);
+  }, []);
+  if (hash.startsWith("#/admin")) return <AdminPage />;
+
   return (
     <div className="min-h-screen bg-cream">
       <ScrollProgress />

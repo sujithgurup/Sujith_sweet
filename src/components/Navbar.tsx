@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
+import HeaderSearch from "./HeaderSearch";
 
 const links = [
   { label: "Home", href: "#home" },
@@ -16,6 +17,7 @@ const links = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [activeHref, setActiveHref] = useState("#home");
   const clickLockRef = useRef(false);
   const clickTimeoutRef = useRef<number | undefined>(undefined);
@@ -127,10 +129,21 @@ export default function Navbar() {
           })}
         </ul>
 
+        <div className="flex items-center gap-3">
+        <button
+          type="button"
+          aria-label={searchOpen ? "Close search" : "Search menu"}
+          aria-expanded={searchOpen}
+          onClick={() => { setSearchOpen((v) => !v); setOpen(false); }}
+          className="rounded-full p-2 text-cream transition-colors hover:text-gold"
+        >
+          {searchOpen ? <X size={20} /> : <Search size={20} />}
+        </button>
+
         <a
           href="#location"
           onClick={() => handleNavClick("#location")}
-          className="hidden rounded-full border border-gold px-5 py-2 font-body text-sm font-medium text-gold transition-colors hover:bg-gold hover:text-maroon-dark md:inline-block"
+          className="hidden rounded-full border border-saffron px-5 py-2 font-body text-sm font-medium text-saffron transition-colors hover:bg-saffron hover:text-maroon-dark md:inline-block"
         >
           Visit Us
         </a>
@@ -140,11 +153,14 @@ export default function Navbar() {
           className="text-cream md:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => { setOpen((v) => !v); setSearchOpen(false); }}
         >
           {open ? <X size={26} /> : <Menu size={26} />}
         </button>
+        </div>
       </nav>
+
+      <HeaderSearch open={searchOpen} onClose={() => setSearchOpen(false)} />
 
       <AnimatePresence>
         {open && (
@@ -179,7 +195,7 @@ export default function Navbar() {
                 <a
                   href="#location"
                   onClick={() => handleNavClick("#location")}
-                  className="block rounded-full border border-gold px-5 py-2 text-center font-body text-sm font-medium text-gold"
+                  className="block rounded-full border border-saffron px-5 py-2 text-center font-body text-sm font-medium text-saffron"
                 >
                   Visit Us
                 </a>

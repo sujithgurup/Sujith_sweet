@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { products } from "../data/products";
+import { useCustomItems, useOverrides } from "../data/customItems";
 import SteamEffect from "../components/SteamEffect";
 
 const container = {
@@ -13,6 +14,18 @@ const cardVariant = {
 };
 
 export default function Specials() {
+  const overrides = useOverrides();
+  const custom = useCustomItems()
+    .filter((i) => !overrides[i.id]?.hidden)
+    .map((i) => ({
+    id: i.id,
+    name: i.name,
+    description: i.description,
+    image: i.image ?? "",
+    alt: i.name,
+    badge: undefined as "Popular" | "Special" | undefined,
+  }));
+  const allProducts = [...products, ...custom];
   return (
     <section id="specials" className="bg-cream px-6 py-24">
       <div className="mx-auto max-w-6xl">
@@ -32,7 +45,7 @@ export default function Specials() {
           viewport={{ once: true, amount: 0.2 }}
           className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3"
         >
-          {products.map((product) => (
+          {allProducts.map((product) => (
             <motion.article
               key={product.id}
               variants={cardVariant}
@@ -41,12 +54,16 @@ export default function Specials() {
               className="group relative overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-black/5 transition-shadow hover:shadow-xl"
             >
               <div className="relative h-56 overflow-hidden">
-                <img
-                  src={product.image}
-                  alt={product.alt}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-                />
+                {product.image ? (
+                  <img
+                    src={product.image}
+                    alt={product.alt}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                ) : (
+                  <div className="h-full w-full bg-gradient-to-br from-maroon-dark to-maroon" />
+                )}
                 {product.id === "masala-milk" && <SteamEffect />}
                 {product.badge && (
                   <span className="absolute left-4 top-4 rounded-full bg-gold px-3 py-1 font-body text-[11px] font-semibold uppercase tracking-wide text-maroon-dark shadow">

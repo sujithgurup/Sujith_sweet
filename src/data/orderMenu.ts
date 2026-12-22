@@ -22,6 +22,7 @@ export interface OrderItem {
   image?: string;
   unit: OrderUnit;
   price: number; // price per unit (per kg / per piece / per glass)
+  soldOut?: boolean; // set from the admin page
 }
 
 export interface OrderCategory {

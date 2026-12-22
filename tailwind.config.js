@@ -3,21 +3,27 @@ export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
+      // Palette taken from kvartobrenovac.rs: espresso browns, warm creams,
+      // copper tan + burnt orange. (Token names kept so components don't change.)
       colors: {
         maroon: {
-          DEFAULT: "#5C1420",
-          dark: "#3A0D15",
-          light: "#7A1E2C",
+          DEFAULT: "#2A190F",
+          dark: "#0D0907",
+          light: "#4A2D1C",
         },
-        brew: "#3D2418",
-        cream: "#F7EEDE",
+        brew: "#2A190F",
+        cream: "#F6EFE5",
         gold: {
-          DEFAULT: "#C89B3C",
-          light: "#E0BC6E",
-          dark: "#9C7526",
+          DEFAULT: "#C98A4F",
+          light: "#FBE3C8",
+          dark: "#A86C36",
         },
-        saffron: "#E0793A",
-        beige: "#EFE3CC",
+        saffron: {
+          DEFAULT: "#E0692F",
+          light: "#EB7F4A",
+          dark: "#C85A24",
+        },
+        beige: "#EADCC7",
       },
       fontFamily: {
         display: ["'Cormorant Garamond'", "serif"],

@@ -83,14 +83,17 @@ export default function OrderProductCard({ item, onAdd }: OrderProductCardProps)
           <button
             type="button"
             onClick={handleAdd}
+            disabled={item.soldOut}
             className={`inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 font-body text-sm font-semibold transition-colors ${
-              justAdded
+              item.soldOut
+                ? "cursor-not-allowed bg-gray-300 text-gray-600"
+                : justAdded
                 ? "bg-green-600 text-white"
-                : "bg-maroon text-cream hover:bg-maroon-dark"
+                : "bg-saffron text-maroon-dark hover:bg-saffron-dark"
             }`}
           >
             <ShoppingCart size={15} />
-            {justAdded ? "Added!" : "Add to Cart"}
+            {item.soldOut ? "Sold out" : justAdded ? "Added!" : "Add to Cart"}
           </button>
         </div>
       </div>

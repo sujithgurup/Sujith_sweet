@@ -116,7 +116,7 @@ export default function CustomItemForm({ onAdd }: CustomItemFormProps) {
           </p>
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-maroon px-5 py-2.5 font-body text-sm font-semibold text-maroon transition-colors hover:bg-maroon hover:text-cream"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-saffron px-5 py-2.5 font-body text-sm font-semibold text-maroon-dark transition-colors hover:bg-saffron-dark"
           >
             <PackagePlus size={15} />
             Add Custom Request

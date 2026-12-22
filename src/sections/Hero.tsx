@@ -29,7 +29,7 @@ export default function Hero() {
         initial={{ opacity: 0, scale: 1.1 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.4, ease: "easeOut" }}
-        className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(200,155,60,0.18),transparent_60%)]"
+        className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(201,138,79,0.18),transparent_60%)]"
       />
 
       {/* subtle floating particles */}
@@ -111,7 +111,7 @@ export default function Hero() {
           </a>
           <a
             href="#specials"
-            className="group inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3 font-body text-sm font-semibold text-maroon-dark transition-transform hover:-translate-y-0.5 hover:bg-gold-light"
+            className="group inline-flex items-center gap-2 rounded-full bg-saffron px-7 py-3 font-body text-sm font-semibold text-maroon-dark transition-transform hover:-translate-y-0.5 hover:bg-saffron-light"
           >
             Explore Our Specials
             <ArrowRight
